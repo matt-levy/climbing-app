@@ -32,14 +32,12 @@ export async function shareClimb(formData: FormData) {
   const cleanLocation = location ? location.trim() : null;
 
   await createPost({
+    // Maya's seeded user ID, for local development.
+    authorId: "10000000-0000-4000-8000-000000000001",
     caption: cleanCaption,
     climbName: cleanClimbName,
     grade: cleanGrade,
     climbingStyle: cleanClimbingStyle,
     location: cleanLocation,
-    displayName: "John Doe", // Placeholder display name
-    username: "johndoe", // Placeholder username
-    createdAt: new Date(),
-    id: Math.random().toString(36).substring(2, 9), // Placeholder ID
   });
 }

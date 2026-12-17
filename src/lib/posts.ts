@@ -32,25 +32,27 @@ export async function getPosts() {
   return result.rows;
 }
 
-// TODO: author details should come from authenticated user session, not from the form data. This is just a placeholder for now.
-export async function createPost(post: Post) {
-  const result = await pool.query<Post>(
-    `
-    INSERT INTO posts (caption, climb_name, grade, climbing_style, location, author_id)
-    VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9)
-    RETURNING id, caption, climb_name AS "climbName", grade, climbing_style AS "climbingStyle", location, created_at AS "createdAt"
-  `,
+type CreatePostInput = {
+  authorId: string;
+  caption: string;
+  climbName: string | null;
+  grade: string | null;
+  climbingStyle: string | null;
+  location: string | null;
+};
+
+export async function createPost(post: CreatePostInput) {
+  await pool.query(
+    `INSERT INTO posts
+      (author_id, caption, climb_name, grade, climbing_style, location)
+     VALUES ($1, $2, $3, $4, $5, $6)`,
     [
+      post.authorId,
       post.caption,
       post.climbName,
       post.grade,
       post.climbingStyle,
       post.location,
-      post.id, // Placeholder author ID
-      post.displayName, // Placeholder display name
-      post.username, // Placeholder username
-      post.createdAt, // Placeholder created_at
     ],
   );
-  return result.rows[0];
 }
