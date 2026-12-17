@@ -1,26 +1,6 @@
 import Link from "next/link";
 import Avatar from "../Avatar/Avatar";
-
-const people = [
-  {
-    name: "Sam Patel",
-    detail: "Bouldering · Brooklyn",
-    initials: "SP",
-    color: "bg-lime-100 text-lime-800",
-  },
-  {
-    name: "Dexter Morgan",
-    detail: "Sport · Queens",
-    initials: "AM",
-    color: "bg-sky-100 text-sky-800",
-  },
-  {
-    name: "Nina Park",
-    detail: "Trad · Manhattan",
-    initials: "NP",
-    color: "bg-fuchsia-100 text-fuchsia-800",
-  },
-];
+import { placeholderPeople, placeholderMeetup, placeholderPopularClimbs } from "../../data/placeholders";
 
 export default function CommunitySidebar() {
   return (
@@ -37,7 +17,7 @@ export default function CommunitySidebar() {
             </Link>
           </div>
           <div className="space-y-4">
-            {people.map((person) => (
+            {placeholderPeople.map((person) => (
               <div key={person.name} className="flex items-center gap-2.5">
                 <Avatar
                   name={person.name}
@@ -93,9 +73,9 @@ export default function CommunitySidebar() {
             <p className="text-[10px] font-bold uppercase tracking-wider text-orange-700">
               Community meetup
             </p>
-            <h2 className="mt-1 text-sm font-bold">Gunks fall sendfest</h2>
+            <h2 className="mt-1 text-sm font-bold">{placeholderMeetup.name}</h2>
             <p className="mt-1 text-xs leading-5 text-stone-500">
-              Saturday · New Paltz, NY
+              {placeholderMeetup.details}
             </p>
             <Link
               href="/events"
@@ -112,41 +92,15 @@ export default function CommunitySidebar() {
             <span className="text-xs">↗</span>
           </div>
           <div className="space-y-3">
-            <Link href="/explore" className="flex items-start gap-2.5">
-              <span className="flex size-7 shrink-0 items-center justify-center rounded-lg bg-amber-50 text-xs font-bold text-amber-700">
-                01
-              </span>
-              <span>
-                <span className="block text-xs font-bold">The Narrows</span>
-                <span className="mt-0.5 block text-[10px] text-stone-400">
-                  Gunks · 5.9 · Trad
+            {placeholderPopularClimbs.map((climb, index) => (
+              <Link key={climb.name} href="/explore" className="flex items-start gap-2.5">
+                <span className="flex size-7 shrink-0 items-center justify-center rounded-lg bg-amber-50 text-xs font-bold text-amber-700">{String(index + 1).padStart(2, "0")}</span>
+                <span>
+                  <span className="block text-xs font-bold">{climb.name}</span>
+                  <span className="mt-0.5 block text-[10px] text-stone-400">{climb.details}</span>
                 </span>
-              </span>
-            </Link>
-            <Link href="/explore" className="flex items-start gap-2.5">
-              <span className="flex size-7 shrink-0 items-center justify-center rounded-lg bg-amber-50 text-xs font-bold text-amber-700">
-                02
-              </span>
-              <span>
-                <span className="block text-xs font-bold">Lost City</span>
-                <span className="mt-0.5 block text-[10px] text-stone-400">
-                  Central Park · V3 · Boulder
-                </span>
-              </span>
-            </Link>
-            <Link href="/explore" className="flex items-start gap-2.5">
-              <span className="flex size-7 shrink-0 items-center justify-center rounded-lg bg-amber-50 text-xs font-bold text-amber-700">
-                03
-              </span>
-              <span>
-                <span className="block text-xs font-bold">
-                  Welcome to the Gunks
-                </span>
-                <span className="mt-0.5 block text-[10px] text-stone-400">
-                  Gunks · 5.6 · Trad
-                </span>
-              </span>
-            </Link>
+              </Link>
+            ))}
           </div>
         </section>
         <p className="px-2 text-[10px] leading-5 text-stone-400">

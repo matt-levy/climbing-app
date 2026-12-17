@@ -3,47 +3,12 @@ import CommunitySidebar from "../components/CommunitySidebar/CommunitySidebar";
 import FeedPost from "../components/FeedPost/FeedPost";
 import HomeSidebar from "../components/HomeSidebar/HomeSidebar";
 import { getPosts } from "../lib/posts";
+import { placeholderCurrentUser } from "../data/placeholders";
 
 export const instant = false;
 
-const posts = [
-  {
-    name: "Maya Chen",
-    handle: "mayaclimbs",
-    initials: "MC",
-    avatar: "bg-rose-100 text-rose-700",
-    time: "24 min ago",
-    location: "The Gunks, New York",
-    caption:
-      "Finally sent High Exposure today! This one has been living rent-free in my head for weeks. The views from the top made every hang worth it. 🧗‍♀️",
-    climb: "High Exposure",
-    grade: "5.6",
-    style: "Trad · 5 pitches",
-    scene: "sunset",
-    likes: 42,
-    comments: 8,
-  },
-  {
-    name: "Jordan Rivera",
-    handle: "jordan.sends",
-    initials: "JR",
-    avatar: "bg-sky-100 text-sky-700",
-    time: "2 hours ago",
-    location: "Brooklyn Boulders, NY",
-    caption:
-      "A little Friday night project session with the crew. That orange V5 is a sneaky one—trust the feet and commit to the move!",
-    climb: "Orange Arete",
-    grade: "V5",
-    style: "Bouldering",
-    scene: "gym",
-    likes: 27,
-    comments: 4,
-  },
-] as const;
-
 export default async function Home() {
   const databasePosts = await getPosts();
-  console.log("Posts from database:", databasePosts);
   return (
     <main className="min-h-[calc(100vh-4rem)] bg-[#f7f7f4] text-stone-900">
       <div className="mx-auto grid max-w-7xl grid-cols-1 gap-8 px-4 py-8 sm:px-6 lg:grid-cols-[220px_minmax(0,1fr)_290px] lg:px-8">
@@ -86,7 +51,7 @@ export default async function Home() {
 
           <div className="mb-5 rounded-2xl border border-stone-200/80 bg-white p-4 shadow-sm">
             <div className="flex items-center gap-3">
-              <Avatar name="Morgan Levy" size={40} />
+              <Avatar name={placeholderCurrentUser.name} size={40} />
               <a
                 href="/climbs/new"
                 className="flex h-11 flex-1 items-center rounded-xl bg-stone-50 px-4 text-sm text-stone-400 transition hover:bg-stone-100"
@@ -152,8 +117,8 @@ export default async function Home() {
           </div>
 
           <div className="space-y-5">
-            {posts.map((post) => (
-              <FeedPost key={post.handle} {...post} />
+            {databasePosts.map((post) => (
+              <FeedPost key={post.id} {...post} />
             ))}
           </div>
           <div className="py-8 text-center text-sm text-stone-400">

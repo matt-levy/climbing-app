@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { placeholderCircles } from "../../data/placeholders";
 
 const items = [
   { label: "Your feed", icon: "⌂", href: "/", active: true },
@@ -27,12 +28,11 @@ export default function HomeSidebar() {
             <button type="button" aria-label="Add circle" className="text-lg leading-none text-stone-400 hover:text-orange-700">+</button>
           </div>
           <div className="space-y-1">
-            <Link href="/circles/brooklyn" className="flex items-center gap-3 rounded-xl px-3 py-2 text-sm font-medium text-stone-600 hover:bg-white">
-              <span className="flex size-8 items-center justify-center rounded-lg bg-violet-100 text-sm">🗽</span> NYC Climbers
-            </Link>
-            <Link href="/circles/outside" className="flex items-center gap-3 rounded-xl px-3 py-2 text-sm font-medium text-stone-600 hover:bg-white">
-              <span className="flex size-8 items-center justify-center rounded-lg bg-emerald-100 text-sm">🌲</span> Weekend Warriors
-            </Link>
+            {placeholderCircles.map((circle) => (
+              <Link key={circle.href} href={circle.href} className="flex items-center gap-3 rounded-xl px-3 py-2 text-sm font-medium text-stone-600 hover:bg-white">
+                <span className={`flex size-8 items-center justify-center rounded-lg text-sm ${circle.color}`}>{circle.icon}</span> {circle.name}
+              </Link>
+            ))}
           </div>
         </div>
 
