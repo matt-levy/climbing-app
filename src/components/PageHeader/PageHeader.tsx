@@ -1,7 +1,7 @@
 import Link from "next/link";
-import Avatar from "../Avatar/Avatar";
 import Search from "../Search/Search";
-import { placeholderCurrentUser } from "../../data/placeholders";
+import { Suspense } from "react";
+import AccountMenu from "../AccountMenu/AccountMenu";
 
 const navigation = [
   { label: "Explore", href: "/explore" },
@@ -45,9 +45,7 @@ export default function PageHeader() {
             <span className="hidden sm:inline">Share a climb</span>
             <span className="sm:hidden">Share</span>
           </Link>
-          <Link href="/profile" aria-label="Your profile" className="rounded-full border-2 border-white ring-1 ring-stone-200 transition hover:ring-orange-400">
-            <Avatar name={placeholderCurrentUser.name} size={36} fallbackClassName="bg-stone-200 text-stone-700" />
-          </Link>
+          <Suspense fallback={<span className="text-sm text-stone-400">Account</span>}><AccountMenu /></Suspense>
         </div>
       </div>
     </header>

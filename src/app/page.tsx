@@ -3,12 +3,13 @@ import CommunitySidebar from "../components/CommunitySidebar/CommunitySidebar";
 import FeedPost from "../components/FeedPost/FeedPost";
 import HomeSidebar from "../components/HomeSidebar/HomeSidebar";
 import { getPosts } from "../lib/posts";
-import { placeholderCurrentUser } from "../data/placeholders";
+import { getCurrentUser } from "../lib/current-user";
 
 export const instant = false;
 
 export default async function Home() {
   const databasePosts = await getPosts();
+  const currentUser = await getCurrentUser();
   return (
     <main className="min-h-[calc(100vh-4rem)] bg-[#f7f7f4] text-stone-900">
       <div className="mx-auto grid max-w-7xl grid-cols-1 gap-8 px-4 py-8 sm:px-6 lg:grid-cols-[220px_minmax(0,1fr)_290px] lg:px-8">
@@ -51,7 +52,7 @@ export default async function Home() {
 
           <div className="mb-5 rounded-2xl border border-stone-200/80 bg-white p-4 shadow-sm">
             <div className="flex items-center gap-3">
-              <Avatar name={placeholderCurrentUser.name} size={40} />
+              <Avatar name={currentUser?.displayName ?? "Climber"} size={40} />
               <a
                 href="/climbs/new"
                 className="flex h-11 flex-1 items-center rounded-xl bg-stone-50 px-4 text-sm text-stone-400 transition hover:bg-stone-100"

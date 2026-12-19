@@ -3,8 +3,13 @@ import FormField, {
   formControlClassName,
 } from "../../../components/FormField/FormField";
 import { shareClimb } from "./actions";
+import { getCurrentUser } from "../../../lib/current-user";
+import { redirect } from "next/navigation";
 
-export default function NewClimbPage() {
+export const instant = false;
+
+export default async function NewClimbPage() {
+  if (!await getCurrentUser()) redirect("/sign-in?next=%2Fclimbs%2Fnew");
   return (
     <main className="min-h-[calc(100vh-4rem)] bg-[#f7f7f4] px-4 py-8 text-stone-900 sm:px-6 sm:py-12">
       <div className="mx-auto max-w-2xl">
@@ -99,9 +104,6 @@ export default function NewClimbPage() {
             </div>
 
             <div className="flex flex-wrap items-center justify-between gap-4 border-t border-stone-100 pt-6">
-              <p className="text-xs text-stone-500">
-                Sharing a climb is coming soon.
-              </p>
               <div className="flex items-center gap-3">
                 <Link
                   href="/"

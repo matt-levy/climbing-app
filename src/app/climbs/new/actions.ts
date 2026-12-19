@@ -1,8 +1,13 @@
 "use server";
 
 import { createPost } from "@/src/lib/posts";
+import { getCurrentUser } from "@/src/lib/current-user";
+import { redirect } from "next/navigation";
+import { revalidatePath } from "next/cache";
 
 export async function shareClimb(formData: FormData) {
+  const user = await getCurrentUser();
+  if (!user) redirect("/sign-in?next=%2Fclimbs%2Fnew");
   const caption = formData.get("caption");
   const climbName = formData.get("climbName");
   const grade = formData.get("grade");
@@ -31,13 +36,22 @@ export async function shareClimb(formData: FormData) {
   const cleanClimbingStyle = climbingStyle ? climbingStyle.trim() : null;
   const cleanLocation = location ? location.trim() : null;
 
+  if ((cleanClimbName?.length ?? 0) > 120 || (cleanGrade?.length ?? 0) > 20 ||
+      (cleanClimbingStyle?.length ?? 0) > 30 || (cleanLocation?.length ?? 0) > 160) {
+    throw new Error("One of the climb details is too long.");
+  }
+  if (cleanClimbingStyle && !["Bouldering", "Sport", "Trad", "Top rope", "Other"].includes(cleanClimbingStyle)) {
+    throw new Error("Please choose a valid climbing style.");
+  }
+
   await createPost({
-    // Maya's seeded user ID, for local development.
-    authorId: "10000000-0000-4000-8000-000000000001",
+    authorId: user.id,
     caption: cleanCaption,
     climbName: cleanClimbName,
     grade: cleanGrade,
     climbingStyle: cleanClimbingStyle,
     location: cleanLocation,
   });
+  revalidatePath("/");
+  redirect("/");
 }
